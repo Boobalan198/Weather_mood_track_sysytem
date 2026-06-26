@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="w-dashboard">
+
+
+    <h1>Weather Dashboard</h1>
+
+    <p>Total Entries : {{ total_entries }}</p>
+
+    <p>Average Temperature : {{ avg_temp }}</p>
+
+    <p>Highest Temperature : {{ max_temp }}</p>
+
+    <p>Lowest Temperature : {{ min_temp }}</p>
+
+    <p>Most Common Mood : {{ common_mood.mood }}</p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Monthly Report</h1>
+
+<table border="1">
+
+<tr>
+    <th>City</th>
+    <th>Temp</th>
+    <th>Condition</th>
+    <th>Mood</th>
+</tr>
+
+{% for record in records %}
+
+<tr>
+    <td>{{ record.city }}</td>
+    <td>{{ record.temperature }}</td>
+    <td>{{ record.condition }}</td>
+    <td>{{ record.mood }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

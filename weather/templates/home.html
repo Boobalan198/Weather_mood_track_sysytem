@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Weather Diary Management System</h1>
+
+<div class="">
+
+<div class="search col-md-6">
+<form method="POST">
+
+    {% csrf_token %}
+
+    <!-- {{ form.as_p }} Django automatically generates all form fields.--> 
+    <div class="inp-grp">
+        <input type="text"
+           name="city_search"
+           placeholder="City search">
+
+        <button name='search_weather' class="btn btn-primary" type="submit">Search</button>
+    </div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}
+</div>
+{% endif %}
+
+{% if weather_data %}
+
+<div class="mt-3 search w-disp">
+    <h3>{{city.upper}}</h3>
+    <p>
+    <img src="https://openweathermap.org/img/wn/{{ weather_data.icon }}@2x.png"
+         class="w-img" alt="Weather Icon">
+    </p>
+    <h4>{{weather_data.temperature}} °C</h4>
+    <p>{{weather_data.condition}}</p>
+</div>
+
+{% endif %}
+
+</form>
+</div>
+
+<div class="">
+<form class="w-card" method="POST">
+
+    {% csrf_token %}
+    <div class="inp-grp">
+        <label for="city">City</label>
+        <input type="text" id='city' name="city" class="w-form-control">
+    </div>
+
+    <div class="inp-grp">
+        <label for="mood">Mood</label>
+        <input type="text" id="mood" name="mood" class="w-form-control">
+    </div>
+
+    <div class="inp-grp">
+        <label for="note">Note :</label>
+        <textarea id="note" name="note" class="w-form-control"></textarea>
+    </div>
+    <button name="save_entry" class="btn btn-primary" type="submit">Save Entry</button>
+
+</form>
+</div>
+
+</div>
+
+
+<!-- <div class="col-md-6"> -->
+<div class="w-card">
+<h3>Recent Entries</h3>
+
+<table class="w-table">
+    <thead>
+        <tr>
+            <th>City</th>
+            <th>Temperature</th>
+            <th>Mood</th>
+            <th>Note</th>
+            <th>Created-at</th>
+            
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for entry in recent_entries %}
+        <tr>
+            <td>{{ entry.city }}</td>
+            <td>{{ entry.temperature }}</td>
+            <td>{{ entry.mood }}</td>
+            <td>{{ entry.note }}</td>
+            <td>{{ entry.created_at }}</td>
+            <!-- <td><a href="/delete/{{ entry.id }}/" class="btn btn-danger btn-sm">Delete</a></td> -->
+        </tr>
+
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<div class="w-card ">
+    <h5>Delete Entry</h5>
+    
+    <form action="/delete_entry/" method="POST">
+        {% csrf_token %}
+        <div class="delete_entry">
+            <label for="entry-delete">Enter Entry ID to Delete:</label>
+            <input type="text" id="entry-delete" name="entry_id" placeholder="Entry ID">
+        </div>  
+        <button type="submit" class="btn btn-danger">Delete</button>
+        
+        
+    </form>
+</div>
+
+
+
+{% endblock %}
+

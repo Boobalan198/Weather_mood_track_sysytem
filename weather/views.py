@@ -13,12 +13,29 @@ def home(request):
     recent_entries = WeatherEntry.objects.order_by("-created_at")[:7]
     weather_data = None
     city = ""
+    error=''
     
     if request.method == "POST":
 
         if 'search_weather' in request.POST:
             city = request.POST.get('city_search')
-            weather_data=get_weather(city)
+
+            # class CityError(Exception):
+            #     pass
+            try:
+                # if city not in get_weather(city).data:
+                #     raise CityError(f'(error {city} "City not found")')
+                # else:
+                #     weather_data=get_weather(city)
+                #     error=None
+                weather_data=get_weather(city)
+                error=None
+            except Exception as e:
+                weather_data=None
+                error=f'{city.title()} - {str(e)} '
+
+                # print(e)
+
             # print(weather_data)
 
         elif 'save_entry' in request.POST:
@@ -46,7 +63,7 @@ def home(request):
     return render(request, "home.html", {'form':form,
                             "weather_data": weather_data,
                             "city":city,
-                            'error':weather_data['error'] if weather_data and "error" in weather_data else None,
+                            'error':error,
                             'recent_entries':recent_entries, })
 
 def delete_entry(request):
@@ -87,7 +104,7 @@ def dashboard(request):
         .values("mood")
         .annotate(total=Count("mood"))
         .order_by("-total")
-        .first()    
+        .first() 
         )
     context = {
         "total_entries": total_entries,

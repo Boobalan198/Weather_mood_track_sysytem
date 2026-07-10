@@ -1,7 +1,8 @@
 import requests
 
 API_KEY = '73a925947c34afd066fee0e34a982e19'
-
+# API_KEY ='893c5086208412ae5ceb8aefbb562ec9'
+API_KEY = '30d4741c779ba94c470ca1f63045390a'
 
 def get_weather(city):
 
@@ -16,11 +17,12 @@ def get_weather(city):
     # print(data)
 
     if "main" not in data:
+        raise Exception('City invalid. Enter valid city')
+        raise Exception(data.get("message", "City not found"))
         # raise Exception(f"Weather API Error: {data}")
         # return {"error": data.get("message", "Unable to fetch weather")}
-        return {"error": "City not found"}
-        # except Exception as e:
-        # return {"error": str(e)}
+        return error
+        
     
     
     

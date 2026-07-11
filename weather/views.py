@@ -13,7 +13,7 @@ def home(request):
     recent_entries = WeatherEntry.objects.order_by("-created_at")[:7]
     weather_data = None
     city = ""
-    error=''
+    s_error=''
     
     if request.method == "POST":
 
@@ -29,10 +29,10 @@ def home(request):
                 #     weather_data=get_weather(city)
                 #     error=None
                 weather_data=get_weather(city)
-                error=None
+                s_error=None
             except Exception as e:
                 weather_data=None
-                error=f'{city.title()} - {str(e)} '
+                s_error=f'{city.title()} - {str(e)} '
 
                 # print(e)
 
@@ -63,15 +63,28 @@ def home(request):
     return render(request, "home.html", {'form':form,
                             "weather_data": weather_data,
                             "city":city,
-                            'error':error,
+                            's_error':s_error,
                             'recent_entries':recent_entries, })
 
 def delete_entry(request):
     if request.method == "POST":
-        entry_id = request.POST.get("entry_id")
-        WeatherEntry.objects.filter(id=entry_id).delete()
-
-    return redirect("/")
+        d_success = None
+        d_error= None
+        try:
+            entry_id = request.POST.get("entry_id")
+            if entry_id not in WeatherEntry.objects.values_list('id', flat=True):
+                d_error = f'''Entry ID "{entry_id}" does not exist.'''
+            else:
+                WeatherEntry.objects.filter(id=entry_id).delete()
+                d_success = f"Entry with ID {entry_id} deleted successfully."
+                return redirect("/")
+            
+        except Exception as e:
+            d_error=f"Error during entry deletion :{e}"
+        
+    return render(request,'home.html',{'d_error':d_error,
+                                       'd_success':d_success,})
+    
 
     # record = WeatherEntry.objects.get_object_or_404(id=id) # If the ID doesn't exist, Django shows 404 instead of crashing.
     # record.delete()

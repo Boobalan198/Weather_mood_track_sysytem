@@ -17,11 +17,11 @@
            name="city_search"
            placeholder="City search">
 
-        <button name='search_weather' class="btn btn-primary" type="submit">Search</button>
+        <button name='search_weather' class="btn" type="submit">Search</button>
     </div>
 
-{% if error %}
-<div class="alert alert-danger">{{ error }}
+{% if s_error %}
+<div class="alert alert-danger" style="width:100%">{{ s_error }}
 </div>
 {% endif %}
 
@@ -48,19 +48,19 @@
     {% csrf_token %}
     <div class="inp-grp">
         <label for="city">City</label>
-        <input type="text" id='city' name="city" class="w-form-control">
+        <input type="text" id='city' name="city" class="w-form-control" required>
     </div>
 
     <div class="inp-grp">
         <label for="mood">Mood</label>
-        <input type="text" id="mood" name="mood" class="w-form-control">
+        <input type="text" id="mood" name="mood" class="w-form-control" required>
     </div>
 
     <div class="inp-grp">
         <label for="note">Note :</label>
         <textarea id="note" name="note" class="w-form-control"></textarea>
     </div>
-    <button name="save_entry" class="btn btn-primary" type="submit">Save Entry</button>
+    <button name="save_entry" class="btn" type="submit">Save Entry</button>
 
 </form>
 </div>
@@ -108,11 +108,21 @@
         <div class="delete_entry">
             <label for="entry-delete">Enter Entry ID to Delete:</label>
             <input type="text" id="entry-delete" name="entry_id" placeholder="Entry ID">
+            <button type="submit" class="btn-delete">Delete</button>
         </div>  
-        <button type="submit" class="btn btn-danger">Delete</button>
-        
-        
+{% if d_success %}
+<div class="alert alert-success" style="width:100%">{{ d_success }}</div>       
+{% endif %}
+
+{% if d_error %}
+<div class="alert alert-danger" style="width:100%">{{ d_error }}</div>
+{% endif %}
+
     </form>
+
+
+
+
 </div>
 
 
